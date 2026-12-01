@@ -1,0 +1,223 @@
+{
+  "question": "Which channels differ in availability between cell lines, and could a cross-line comparison be restricted to a shared set?",
+  "source": "config/cell_lines.yaml",
+  "lines": [
+    "A549",
+    "GM12878",
+    "HEK293T",
+    "HeLa",
+    "HepG2",
+    "Huh7",
+    "K562",
+    "MCF7"
+  ],
+  "channels": [
+    "ago2_eclip",
+    "atac_seq",
+    "gro_seq_minus_url",
+    "gro_seq_plus_url",
+    "gro_seq_url",
+    "h3k27ac_chip",
+    "h3k27me3_chip",
+    "h3k4me3_chip",
+    "hic_url",
+    "hnrnpa1_eclip"
+  ],
+  "present_in": {
+    "ago2_eclip": [
+      "HepG2",
+      "K562"
+    ],
+    "atac_seq": [
+      "A549",
+      "GM12878",
+      "HEK293T",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "MCF7"
+    ],
+    "gro_seq_minus_url": [
+      "A549",
+      "GM12878",
+      "HEK293T",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "MCF7"
+    ],
+    "gro_seq_plus_url": [
+      "A549",
+      "GM12878",
+      "HEK293T",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "MCF7"
+    ],
+    "gro_seq_url": [],
+    "h3k27ac_chip": [
+      "A549",
+      "GM12878",
+      "HEK293T",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "MCF7"
+    ],
+    "h3k27me3_chip": [
+      "A549",
+      "GM12878",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "MCF7"
+    ],
+    "h3k4me3_chip": [
+      "A549",
+      "GM12878",
+      "HEK293T",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "MCF7"
+    ],
+    "hic_url": [
+      "A549",
+      "GM12878",
+      "HeLa",
+      "HepG2",
+      "K562"
+    ],
+    "hnrnpa1_eclip": [
+      "HepG2",
+      "K562"
+    ]
+  },
+  "uniformly_absent": [
+    "gro_seq_url"
+  ],
+  "uniformly_present": [],
+  "differentially_absent": [
+    "ago2_eclip",
+    "atac_seq",
+    "gro_seq_minus_url",
+    "gro_seq_plus_url",
+    "h3k27ac_chip",
+    "h3k27me3_chip",
+    "h3k4me3_chip",
+    "hic_url",
+    "hnrnpa1_eclip"
+  ],
+  "lines_with_nothing_configured": [
+    "Huh7"
+  ],
+  "intersection_feasibility": {
+    "HeLa+K562": {
+      "lines": [
+        "HeLa",
+        "K562"
+      ],
+      "shared": [
+        "atac_seq",
+        "gro_seq_minus_url",
+        "gro_seq_plus_url",
+        "h3k27ac_chip",
+        "h3k27me3_chip",
+        "h3k4me3_chip",
+        "hic_url"
+      ],
+      "shared_count": 7,
+      "of_live": 9
+    },
+    "HeLa+HepG2": {
+      "lines": [
+        "HeLa",
+        "HepG2"
+      ],
+      "shared": [
+        "atac_seq",
+        "gro_seq_minus_url",
+        "gro_seq_plus_url",
+        "h3k27ac_chip",
+        "h3k27me3_chip",
+        "h3k4me3_chip",
+        "hic_url"
+      ],
+      "shared_count": 7,
+      "of_live": 9
+    },
+    "K562+HepG2": {
+      "lines": [
+        "K562",
+        "HepG2"
+      ],
+      "shared": [
+        "ago2_eclip",
+        "atac_seq",
+        "gro_seq_minus_url",
+        "gro_seq_plus_url",
+        "h3k27ac_chip",
+        "h3k27me3_chip",
+        "h3k4me3_chip",
+        "hic_url",
+        "hnrnpa1_eclip"
+      ],
+      "shared_count": 9,
+      "of_live": 9
+    },
+    "HeLa+K562+HepG2": {
+      "lines": [
+        "HeLa",
+        "K562",
+        "HepG2"
+      ],
+      "shared": [
+        "atac_seq",
+        "gro_seq_minus_url",
+        "gro_seq_plus_url",
+        "h3k27ac_chip",
+        "h3k27me3_chip",
+        "h3k4me3_chip",
+        "hic_url"
+      ],
+      "shared_count": 7,
+      "of_live": 9
+    },
+    "A549+GM12878+HEK293T+HeLa+HepG2+K562+MCF7": {
+      "lines": [
+        "A549",
+        "GM12878",
+        "HEK293T",
+        "HeLa",
+        "HepG2",
+        "K562",
+        "MCF7"
+      ],
+      "shared": [
+        "atac_seq",
+        "gro_seq_minus_url",
+        "gro_seq_plus_url",
+        "h3k27ac_chip",
+        "h3k4me3_chip"
+      ],
+      "shared_count": 5,
+      "of_live": 9
+    },
+    "A549+GM12878+HEK293T+HeLa+HepG2+Huh7+K562+MCF7": {
+      "lines": [
+        "A549",
+        "GM12878",
+        "HEK293T",
+        "HeLa",
+        "HepG2",
+        "Huh7",
+        "K562",
+        "MCF7"
+      ],
+      "shared": [],
+      "shared_count": 0,
+      "of_live": 9
+    }
+  }
+}

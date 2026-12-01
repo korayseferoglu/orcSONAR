@@ -979,6 +979,117 @@ hiçbir dışlama listesi kullanılmaz. Değişmez 7'nin kapsamına girer.
   off-target adaylarıdır ve dışlanmaları modelin en kolay doğrularını silerdi
   — yine ayarlama yönü.
 
+### 6.7 Hatlar arası kapsam farkı — ölçüldü, ve İddia 2 bu yüzden kapsam dışı
+
+*(`R15`)* Bu bölüm bir **karıştırıcıyı** kayda geçirip ne yapılacağını
+bağlıyor. Mesele bilgi kaybı değil, **karşılaştırılabilirlik**: iki hücre
+hattının risk skorunu karşılaştırmak, o hatların *verisi* farklı
+mevcudiyette olduğunda iki biyolojiyi değil iki veri mevcudiyetini
+karşılaştırmak olur.
+
+`R12a`'nın tam kapsamlı koşusu bunu ilk kez **ölçülebilir** yaptı, çünkü `B2`
+sonrası okunamayan kanal artık sayı değil `null` yazıyor ve sebebini logluyor
+(*"not configured for HeLa"*). Ölçüm:
+`reports/r15-hat-kapsami-2026-12-01/olcum.json`.
+
+#### Ölçülen matris
+
+`config/cell_lines.yaml`'ın **8 hattı × 10 alanı** üzerinde, 2026-12-01:
+
+| sınıf | sayı | karıştırıcı mı |
+|---|---|---|
+| her hatta **var** | **0** / 10 | — |
+| her hatta **yok** (`gro_seq_url`) | 1 / 10 | **hayır** — güç kaybı, fark üretmez |
+| **farklılaşarak** eksik | **9** / 10 | **evet** |
+
+Ayrım önemli ve kasıtlı: her hatta eksik olan bir kanal güç kaybettirir ama
+iki hat arasındaki bir farkı **açıklayamaz**. Karıştıran yalnız farklılaşarak
+eksik olanlardır.
+
+En keskin iki örnek `ago2_eclip` ve `hnrnpa1_eclip`: **yalnız HepG2 ve
+K562'de** tanımlı, sekiz hattın altısında — varsayılan test hattı HeLa dahil —
+`None`. Bu ikisi execution domaininin ağırlığının büyük kısmını taşıyor
+(ağırlıkların otoritesi `.claude/rules/20-skor-degismezleri.md`), yani
+HeLa ile K562 arasında görülecek bir fark o ağırlığın bir hatta çalışıp
+diğerinde çalışmamasını da içerir.
+
+#### Kısıtlamanın yapılabilirliği — ölçüldü
+
+Karşılaştırılan hatların **paylaştığı** kanal kümesine kısıtlamak mümkün mü?
+Ölçülen kesişimler (ölü `gro_seq_url` hariç, yani 9 kanal üzerinden):
+
+Her satır karşılaştırılan hatları **tek tek** sayıyor. "Sekiz hat" gibi bir
+kısaltma kullanılmıyor, çünkü o zaman satırın hangi kümeyi anlattığı
+config'den yeniden türetilemez ve kapı doğrulayamaz.
+
+| karşılaştırılan hatlar | paylaşılan kanal |
+|---|---|
+| K562 + HepG2 | **9 / 9** |
+| HeLa + K562 | 7 / 9 |
+| HeLa + HepG2 | 7 / 9 |
+| HeLa + K562 + HepG2 | 7 / 9 |
+| A549 + GM12878 + HEK293T + HeLa + HepG2 + K562 + MCF7 | 5 / 9 |
+| A549 + GM12878 + HEK293T + HeLa + HepG2 + K562 + MCF7 + Huh7 | **0 / 9** |
+
+Son satırın tek sebebi var ve o bir bulgu: **`Huh7` desteklenen hat olarak
+listeli olduğu halde on alanının onu da `None`** — yani hiç verisi yok. Sekiz
+hattın kesişiminin boş çıkması o bir hattan geliyor; `Huh7` çıkarıldığında
+kesişim 5/9'a yükseliyor. Bu ayrıca bir *beyan ≠ uygulanmış* vakası ve kendi
+yol haritası satırına yazıldı (`B24`).
+
+#### Karar
+
+**İddia 2 (hücre hattına özgüllük) bu ön kaydın birincil analizinin kapsamı
+DIŞINDADIR.** İki **bağımsız** sebep var ve ikisi de ölçülmüş:
+
+1. **Gerçek referans yok.** `E8` altı aday GEO serisini tek tek ölçtü ve
+   hepsinin en az bir bloke edici kusuru var (dizi yayınlanmamış, replikat
+   yok, tek dupleks, hat başına farklı platform, ya da ölçülen transkriptom
+   yalnız landmark alt kümesi). Bu, `R15`'ten bağımsız bir sebeptir.
+2. **Bu bölümün karıştırıcısı.** Gerçek referans yarın bulunsa bile, tahmin
+   edicinin kendi kanal mevcudiyeti hatlar arasında **rastgele değil**
+   farklılaşıyor (yukarıdaki 9/10), yani ölçülen fark biyolojiyle veri
+   mevcudiyetinin toplamı olur.
+
+§1'in hipotezi İddia 1'dir — dizi düzeyinde, seed-aracılı 3′UTR regülasyonu,
+birimi seed heptameri. Hücre hattı karşılaştırması oraya hiç girmiyor, ve bu
+bölüm o boşluğun **kasıtlı** olduğunu ve neden kasıtlı olduğunu yazıyor.
+
+#### İleride İddia 2 test edilirse — şimdi bağlanan üç önkoşul
+
+Bunlar sonuç görülmeden bağlanıyor; sonradan gevşetilmesi bir sapma günlüğü
+maddesi olur, sessiz bir düzeltme değil.
+
+1. **Kısıtlama.** Analiz, karşılaştırılan hatların **hepsinde** tanımlı olan
+   kanal kümesine kısıtlanır, ve o küme sonuç görülmeden ilan edilir.
+   Yapılabilirlik yukarıda ölçülü; hangi hatların karşılaştırıldığına göre
+   0/9 ile 9/9 arasında değişiyor, yani bu boş bir kural değil, seçimi
+   gerçekten sınırlayan bir kural.
+2. **Matris raporlanır.** Yukarıdaki iki tablo yayında durur. Hatlar arası bir
+   sayı, hangi kanalların o karşılaştırmaya girdiği yazılmadan rapor edilmez.
+3. **Hiç kanalı olmayan hat tanım gereği dışlanır** (bugün: `Huh7`). Böyle bir
+   hat için üretilen bir skor, kanalların hiçbirinden bilgi taşımaz.
+
+#### Yapılmayacak iki şey, ve nedenleri
+
+- **İmputasyon yok.** Eksiklik MNAR: ENCODE kapsamı hatlar arasında rastgele
+  değil, popüler hatlar (K562, HepG2) daha çok assay'e sahip. Eksik kanalı
+  kestirmek, tam olarak test edilmek istenen farkı **imal eder**. Ayrıca
+  okunamayan kanala sayı yazmak `B2`'nin kaldırdığı şeydir ve yönü değişmez
+  2'nin yasakladığı yöndedir.
+- **"Her hatta elindeki tüm kanalları kullan" yok.** O, hatlar arası farkın
+  bir kısmını veri mevcudiyetinden almak demektir — yukarıdaki
+  `ago2_eclip`/`hnrnpa1_eclip` örneği tam bu.
+
+#### Beyan edilen sınır
+
+Paylaşılan kümeye kısıtlamak bedelsiz değil ve bedeli burada yazılı:
+kısıtlanmış model **ürünün modeli değildir**. Bir kullanıcı HeLa'da koştuğunda
+elindeki tüm kanallar kullanılır; İddia 2'nin testi ise daha az kanalla
+yapılmış olur. Yani o test, ürünün hatlar arası ayrımını değil, **paylaşılan
+kanallarla elde edilebilen** ayrımını ölçer. Bu, sonucu zayıflatan ama
+yorumlanabilir kılan bir takas, ve yayında böyle raporlanır.
+
 
 ## 7. Analiz planı
 

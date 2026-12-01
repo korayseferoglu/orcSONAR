@@ -57,12 +57,15 @@ sections:
       (`null-check`); A12 locks the version of it that was measured.
   6:
     title: Örneklem ve veri
-    owners: [A2, A2b, A8, A8b, A9]
+    owners: [A2, A2b, A8, A8b, A9, R15]
     note: >-
       A2 locks the accessions, A2b verifies each one's identity, A8 defines the
       evaluation universe (expressed in HeLa), A9 the on-target and
       downstream exclusions. All four describe *which data*, which is one
-      section.
+      section. R15 joined them in §6.7: which data each **cell line** has is
+      the same kind of commitment, and its absence was a confounder rather
+      than a gap — measured, 9 of 10 channels differ in availability between
+      lines, so a cross-line number is partly a comparison of coverage.
   7:
     title: Analiz planı
     owners: [A4, A5, A5b, A7, A10, A10b]
