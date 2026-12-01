@@ -1,0 +1,329 @@
+{
+  "question": "Which candidate sequence was each run computed from?",
+  "constraints": [
+    "seed: candidate[1:8] must equal the run's recorded sarna_seed (rule 10)",
+    "immune: screen_immune_motifs(candidate) must reproduce the run's recorded motif list, position included"
+  ],
+  "candidates": {
+    "AW1 19-mer sense (SEQ ID 1/46)": "CN108291228A SEQ ID NO:1, NO:46 ('positive-sense strand ... 883rd beginning')",
+    "AW1 21-mer sense (SEQ ID 50)": "CN108291228A SEQ ID NO:50",
+    "AW1 19-mer antisense (SEQ ID 2/47)": "CN108291228A SEQ ID NO:2, NO:47",
+    "CEBPA-51 sense (SEQ ID 110/73/94)": "CN108291228A SEQ ID NO:110 (2'-OMe pattern annotated)",
+    "CEBPA-51 antisense (SEQ ID 109/75/93)": "CN108291228A SEQ ID NO:109 (2'-OMe at 20-21)",
+    "dsMYC-961 sense (SEQ ID 41)": "US20130210146A1 Table 1 SEQ ID NO:41",
+    "dsMYC-826 sense (SEQ ID 43)": "US20130210146A1 Table 1 SEQ ID NO:43",
+    "dsMYC-747 sense (SEQ ID 45)": "US20130210146A1 Table 1 SEQ ID NO:45",
+    "dsMYC-690 sense (SEQ ID 47)": "US20130210146A1 Table 1 SEQ ID NO:47",
+    "dsMYC-496 sense (SEQ ID 51)": "US20130210146A1 Table 1 SEQ ID NO:51",
+    "dsMYC-442 sense (SEQ ID 53)": "US20130210146A1 Table 1 SEQ ID NO:53",
+    "dsMYC-316 sense (SEQ ID 55)": "US20130210146A1 Table 1 SEQ ID NO:55",
+    "dsMYC-310 sense (SEQ ID 57)": "US20130210146A1 Table 1 SEQ ID NO:57",
+    "dsMYC-261 sense (SEQ ID 59)": "US20130210146A1 Table 1 SEQ ID NO:59",
+    "dsMYC-199 sense (SEQ ID 61)": "US20130210146A1 Table 1 SEQ ID NO:61",
+    "config sarna_sequence (VEGFA)": "config/config.yaml — provenance unknown, see README §3"
+  },
+  "runs": {
+    "VEGFA_HeLa": {
+      "recorded": {
+        "seed": "CAACCAT",
+        "immune": [],
+        "total_hits": 0
+      },
+      "partial_or_full_matches": [
+        {
+          "candidate": "dsMYC-747 sense (SEQ ID 45)",
+          "length": 19,
+          "seed_slice": "CTGCTGC",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-496 sense (SEQ ID 51)",
+          "length": 19,
+          "seed_slice": "CCCATTA",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-442 sense (SEQ ID 53)",
+          "length": 19,
+          "seed_slice": "GCCCTTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-261 sense (SEQ ID 59)",
+          "length": 19,
+          "seed_slice": "GGGTTTG",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-199 sense (SEQ ID 61)",
+          "length": 19,
+          "seed_slice": "CTCTGTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "config sarna_sequence (VEGFA)",
+          "length": 20,
+          "seed_slice": "CAACCAT",
+          "seed_matches": true,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        }
+      ],
+      "satisfies_both": [
+        "config sarna_sequence (VEGFA)"
+      ]
+    },
+    "VEGFA_K562": {
+      "recorded": {
+        "seed": "CAACCAT",
+        "immune": [],
+        "total_hits": 0
+      },
+      "partial_or_full_matches": [
+        {
+          "candidate": "dsMYC-747 sense (SEQ ID 45)",
+          "length": 19,
+          "seed_slice": "CTGCTGC",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-496 sense (SEQ ID 51)",
+          "length": 19,
+          "seed_slice": "CCCATTA",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-442 sense (SEQ ID 53)",
+          "length": 19,
+          "seed_slice": "GCCCTTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-261 sense (SEQ ID 59)",
+          "length": 19,
+          "seed_slice": "GGGTTTG",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-199 sense (SEQ ID 61)",
+          "length": 19,
+          "seed_slice": "CTCTGTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "config sarna_sequence (VEGFA)",
+          "length": 20,
+          "seed_slice": "CAACCAT",
+          "seed_matches": true,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        }
+      ],
+      "satisfies_both": [
+        "config sarna_sequence (VEGFA)"
+      ]
+    },
+    "CEBPA_HepG2": {
+      "recorded": {
+        "seed": "GGTCATT",
+        "immune": [
+          {
+            "motif": "UUGU",
+            "position": 6,
+            "strand": "+"
+          }
+        ],
+        "total_hits": 1
+      },
+      "partial_or_full_matches": [
+        {
+          "candidate": "AW1 19-mer sense (SEQ ID 1/46)",
+          "length": 19,
+          "seed_slice": "GGTCATT",
+          "seed_matches": true,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 1,
+            "motifs": [
+              {
+                "motif": "UUGU",
+                "position": 6,
+                "strand": "+"
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "AW1 21-mer sense (SEQ ID 50)",
+          "length": 21,
+          "seed_slice": "GGTCATT",
+          "seed_matches": true,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 1,
+            "motifs": [
+              {
+                "motif": "UUGU",
+                "position": 6,
+                "strand": "+"
+              }
+            ]
+          }
+        },
+        {
+          "candidate": "dsMYC-310 sense (SEQ ID 57)",
+          "length": 19,
+          "seed_slice": "GCGGTTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 1,
+            "motifs": [
+              {
+                "motif": "UUGU",
+                "position": 6,
+                "strand": "+"
+              }
+            ]
+          }
+        }
+      ],
+      "satisfies_both": [
+        "AW1 19-mer sense (SEQ ID 1/46)",
+        "AW1 21-mer sense (SEQ ID 50)"
+      ]
+    },
+    "MYC_K562": {
+      "recorded": {
+        "seed": "AGCGACT",
+        "immune": [],
+        "total_hits": 0
+      },
+      "partial_or_full_matches": [
+        {
+          "candidate": "dsMYC-747 sense (SEQ ID 45)",
+          "length": 19,
+          "seed_slice": "CTGCTGC",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-496 sense (SEQ ID 51)",
+          "length": 19,
+          "seed_slice": "CCCATTA",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-442 sense (SEQ ID 53)",
+          "length": 19,
+          "seed_slice": "GCCCTTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-261 sense (SEQ ID 59)",
+          "length": 19,
+          "seed_slice": "GGGTTTG",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "dsMYC-199 sense (SEQ ID 61)",
+          "length": 19,
+          "seed_slice": "CTCTGTT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        },
+        {
+          "candidate": "config sarna_sequence (VEGFA)",
+          "length": 20,
+          "seed_slice": "CAACCAT",
+          "seed_matches": false,
+          "immune_matches": true,
+          "screened": {
+            "total_hits": 0,
+            "motifs": []
+          }
+        }
+      ],
+      "satisfies_both": []
+    }
+  }
+}
